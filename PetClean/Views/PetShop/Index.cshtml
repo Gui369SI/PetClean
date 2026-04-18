@@ -1,0 +1,90 @@
+﻿@model PetClean.Models.PetShop
+
+@{
+    ViewData["Title"] = "Registro de Animais";
+}
+
+<div class="container mt-4 card-pet">
+    <h2 class="text-center text-warning"><i class="fas fa-paw"></i> Serviços do PetClean</h2>
+
+    <form method="post" asp-action="CalcularPreco">
+        <label>Selecione o animal:</label>
+        <select name="tipoAnimal" class="form-select">
+            <option value="1">🐶 Cachorro</option>
+            <option value="2">🐱 Gato</option>
+        </select>
+
+        <label>Selecione o serviço:</label>
+        <select name="servico" class="form-select">
+            <option value="1">🛁 Banho</option>
+            <option value="2">✂️ Tosa</option>
+            <option value="3">🛁✂️ Banho + Tosa</option>
+        </select>
+
+        <button type="submit" class="btn btn-warning mt-3"><i class="fas fa-dollar-sign"></i> Calcular Preço</button>
+    </form>
+
+    @if (ViewBag.PrecoCalculado != null)
+    {
+        <div class="alert alert-info mt-4">
+            <strong>O preço do serviço selecionado é R$ @ViewBag.PrecoCalculado.</strong>
+        </div>
+
+        <form method="post" asp-action="AdicionarAnimal">
+            <input type="hidden" name="tipoAnimal" value="@ViewBag.TipoAnimal">
+            <input type="hidden" name="servico" value="@ViewBag.Servico">
+            <input type="hidden" name="precoServico" value="@ViewBag.PrecoCalculado">
+
+            <label>Nome do Animal:</label>
+            <input type="text" name="nome" class="form-control" required>
+
+            <label>Idade:</label>
+            <input type="number" name="idade" class="form-control" required>
+
+            <label>@(ViewBag.TipoAnimal == 1 ? "Raça do Cachorro 🐶" : "Cor do Pelo do Gato 🐱"):</label>
+            <input type="text" name="caracteristica" class="form-control" required>
+
+            <button type="submit" class="btn btn-success mt-3"><i class="fas fa-check"></i> Registrar Animal</button>
+        </form>
+    }
+</div>
+
+@if (ViewBag.AnimalRegistrado != null)
+{
+    <div class="alert alert-success mt-4 text-center">
+        <strong>@ViewBag.AnimalRegistrado.Descricao()</strong> foi registrado com sucesso!  
+        Serviço escolhido: <strong>R$ @ViewBag.PrecoServico</strong>
+    </div>
+}
+
+<div class="container mt-5 card-pet">
+    <h2 class="text-center text-warning"><i class="fas fa-dog"></i> Animais Registrados</h2>
+
+    @if (ViewBag.MensagemSucesso != null)
+    {
+        <div class="alert alert-success text-center">
+            <strong>@ViewBag.MensagemSucesso</strong>
+        </div>
+    }
+
+    @if (Model != null && Model.Animais != null && Model.Animais.Count > 0)
+    {
+        <ul class="list-group">
+            @foreach (var animal in Model.Animais)
+            {
+                <li class="list-group-item bg-light border-0 d-flex justify-content-between align-items-center">
+                    <i class="fas fa-paw"></i> @animal.Descricao()
+
+                    <form method="post" asp-action="RemoverAnimal">
+                        <input type="hidden" name="nome" value="@animal.Nome">
+                        <button type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i> Remover</button>
+                    </form>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p class="text-muted text-center">Nenhum animal registrado no momento.</p>
+    }
+</div>

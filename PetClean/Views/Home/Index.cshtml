@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Bem-vindo ao PetClean";
+}
+
+<div class="container text-center mt-5">
+    <h1 class="display-4 text-primary">Bem-vindo ao PetClean! 🐾</h1>
+    <p class="lead">O melhor sistema de registro de animais para petshops.</p>
+
+    <div class="spinner-border text-primary mt-3" role="status">
+        <span class="visually-hidden">Carregando...</span>
+    </div>
+
+    <script>
+        setTimeout(function() {
+            window.location.href = "/PetShop/Index";
+        }, 3000); // Redireciona para a página PetShop após 3 segundos
+    </script>
+</div>
